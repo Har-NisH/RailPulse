@@ -1,5 +1,5 @@
 from fastapi import FastAPI,Depends,HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel,Field
 from sqlalchemy.orm import Session
 from database import engine,SessionLocal 
 import models
@@ -87,7 +87,7 @@ async def get_telemetry_for_trains(train_id:str , db : Session = Depends(get_db)
     trainEx = db.query(models.TelemetryLogs).filter(models.TelemetryLogs.train_id == train_id).order_by(models.TelemetryLogs.id.desc()).first()
 
     if trainEx == None:
-        raise HTTPException(status_code=404,detail="Train Not Found!!!")
+        raise HTTPException(status_code=404,detail="No Telemetry data found for this Train.!!!")
     else:
         return {"latitude":trainEx.latitude,"longitude":trainEx.longitude}
 

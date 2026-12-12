@@ -13,7 +13,7 @@ class Train(Base):
 class TelemetryLogs(Base):
     __tablename__ = "telemetry_logs"
 
-    id = Column(String,primary_key=True,index=True)
+    id = Column(Integer,primary_key=True,index=True,autoincrement=True)
     train_id = Column(String,ForeignKey('trains.train_id'),index=True)
     longitude = Column(Float,nullable=False)
     latitude = Column(Float,nullable=False)
@@ -23,7 +23,7 @@ class TelemetryLogs(Base):
 class Alert(Base):
     __tablename__ = "alert"
 
-    id = Column(String,primary_key=True,index=True)
+    id = Column(Integer,primary_key=True,index=True,autoincrement=True)
     train_id = Column(String,ForeignKey("trains.train_id"),index=True)
     alert_type = Column(String,nullable=False) 
     speed_kmh = Column(Float,nullable=False) 
